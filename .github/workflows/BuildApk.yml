@@ -2,7 +2,13 @@ name: BuildApk
 on:
     push:
         branches: [main]
+        paths-ignore: ['build/**']
     workflow_dispatch:
+permissions:
+    contents: write
+concurrency:
+    group: BuildApk-${{ github.ref }}
+    cancel-in-progress: true
 jobs:
     Build:
         runs-on: ubuntu-latest
@@ -20,3 +26,14 @@ jobs:
               with:
                   name: GitPulseApk
                   path: App/build/outputs/apk/release/*.apk
+            - name: CommitApk
+              run: |
+                mkdir -p build
+                cp App/build/outputs/apk/release/*.apk build/GitPulse.apk
+                git config user.name "github-actions[bot]"
+                git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                git add -f build/GitPulse.apk
+                git diff --cached --quiet && exit 0
+                git commit -m "BuildApk"
+                git pull --rebase -X theirs
+                git push

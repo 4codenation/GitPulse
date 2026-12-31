@@ -1,3 +1,3 @@
 # GitPulse
 
-Push ke branch `main`, buka tab Actions, lalu unduh artifact `GitPulseApk`.
+Push ke branch `main`. Setelah workflow `BuildApk` selesai, APK tersedia di `build/GitPulse.apk`.
