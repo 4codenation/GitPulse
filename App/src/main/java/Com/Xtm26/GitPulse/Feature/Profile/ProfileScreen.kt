@@ -20,7 +20,7 @@ import coil.compose.AsyncImage
 @Composable
 fun ProfileScreen(Prefs: Store, Reload: Int) {
     val User = Prefs.User.Value
-    Loader(listOf(User, Reload), { GitHubClient.Profile(User, Prefs.Token.Value) }) {
+    Loader(listOf(User, Reload), { GitHubClient.FetchProfile(User, Prefs.Token.Value) }) {
         Owner ->
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             AsyncImage(Owner.Avatar, Owner.Login, Modifier.size(112.dp).clip(CircleShape))

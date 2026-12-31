@@ -14,7 +14,7 @@ fun FeedScreen(Prefs: Store, Selected: Page, Reload: Int, OnOpen: (String) -> Un
     val User = Prefs.User.Value
     val Token = Prefs.Token.Value
     Loader(listOf(User, Token, Selected, Reload), {
-        if (Selected == Page.Repos) GitHubClient.Repos(User, Token) else GitHubClient.Events(User, Token)
+        if (Selected == Page.Repos) GitHubClient.FetchRepos(User, Token) else GitHubClient.FetchEvents(User, Token)
     }) {
         Entries -> ItemList(Entries, OnOpen)
     }

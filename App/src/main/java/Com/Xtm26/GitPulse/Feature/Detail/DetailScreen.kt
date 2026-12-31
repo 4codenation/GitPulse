@@ -15,7 +15,7 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun DetailScreen(Name: String, Token: String, Reload: Int, OnWeb: (String) -> Unit) {
-    Loader(listOf(Name, Reload), { GitHubClient.Repo(Name, Token) }) {
+    Loader(listOf(Name, Reload), { GitHubClient.FetchRepo(Name, Token) }) {
         Source ->
         LazyColumn(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item {
