@@ -1,0 +1,10 @@
+<resources>
+    <string name="AppName">GitPulse</string>
+    <string name="Username">Username</string>
+    <string name="Search">Search</string>
+    <string name="Refresh">Refresh</string>
+    <string name="Empty">NoData</string>
+    <string name="NotFound">UserNotFound</string>
+    <string name="RateLimit">RateLimitReached</string>
+    <string name="Offline">ConnectionFailed</string>
+</resources>

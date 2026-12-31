@@ -1,2 +1,3 @@
 # GitPulse
-Monitor your github event and activity from your mobile device
+
+Push ke branch `main`, buka tab Actions, lalu unduh artifact `GitPulseApk`.
