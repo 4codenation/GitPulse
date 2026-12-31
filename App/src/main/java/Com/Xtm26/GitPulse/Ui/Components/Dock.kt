@@ -14,8 +14,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Bolt
 import androidx.compose.material.icons.outlined.Folder
-import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material.icons.outlined.QueryStats
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -29,9 +30,10 @@ import androidx.compose.ui.unit.dp
 enum class Page(val Symbol: ImageVector) {
     Activity(Icons.Outlined.Bolt),
     Repos(Icons.Outlined.Folder),
+    Stats(Icons.Outlined.QueryStats),
+    Inbox(Icons.Outlined.Notifications),
     Profile(Icons.Outlined.Person),
-    Settings(Icons.Outlined.Settings),
-    About(Icons.Outlined.Info)
+    Settings(Icons.Outlined.Settings)
 }
 
 @Composable
@@ -41,9 +43,14 @@ fun Dock(Selected: Page, Style: Modifier, OnSelect: (Page) -> Unit) {
         Row(Modifier.padding(horizontal = 10.dp, vertical = 8.dp).height(68.dp), verticalAlignment = Alignment.Bottom) {
             Page.entries.forEach { Entry ->
                 val Active = Entry == Selected
-                val Width by animateDpAsState(if (Active) 60.dp else 46.dp, spring(0.4f, Spring.StiffnessLow), label = "Magnify")
+                val Width by animateDpAsState(if (Active) 56.dp else 42.dp, spring(0.4f, Spring.StiffnessLow), label = "Magnify")
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Box(Modifier.padding(horizontal = 3.dp).size(Width).clip(RoundedCornerShape(16.dp)).background(if (Active) Colors.primary else Colors.surfaceVariant).clickable { OnSelect(Entry) }, contentAlignment = Alignment.Center) {
+                    Box(
+                        Modifier.padding(horizontal = 3.dp).size(Width).clip(RoundedCornerShape(16.dp))
+                            .background(if (Active) Colors.primary else Colors.surfaceVariant)
+                            .clickable { OnSelect(Entry) },
+                        contentAlignment = Alignment.Center
+                    ) {
                         Icon(Entry.Symbol, Entry.name, Modifier.size(Width / 2), if (Active) Colors.onPrimary else Colors.onSurfaceVariant)
                     }
                     Box(Modifier.padding(top = 4.dp).size(4.dp).clip(CircleShape).background(if (Active) Colors.primary else Color.Transparent))

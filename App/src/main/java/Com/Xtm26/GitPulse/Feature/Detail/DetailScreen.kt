@@ -1,6 +1,6 @@
 package Com.Xtm26.GitPulse.Feature.Detail
 
-import Com.Xtm26.GitPulse.Data.Model.Repo
+import Com.Xtm26.GitPulse.Core.Word
 import Com.Xtm26.GitPulse.Data.Remote.GitHubClient
 import Com.Xtm26.GitPulse.Ui.Components.ItemCard
 import Com.Xtm26.GitPulse.Ui.Components.Loader
@@ -14,9 +14,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun DetailScreen(Name: String, Token: String, Reload: Int, OnWeb: (String) -> Unit) {
-    Loader(listOf(Name, Reload), { GitHubClient.FetchRepo(Name, Token) }) {
-        Source ->
+fun DetailScreen(Name: String, Token: String, Reload: Int, OnBrowse: () -> Unit, OnWeb: (String) -> Unit) {
+    Loader(listOf(Name, Reload), { GitHubClient.FetchRepo(Name, Token) }) { Source ->
         LazyColumn(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -25,16 +24,10 @@ fun DetailScreen(Name: String, Token: String, Reload: Int, OnWeb: (String) -> Un
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
                         Source.Stats.forEach { (Label, Value) -> Stat(Label, Value) }
                     }
-                    FilledTonalButton({ OnWeb("https://github.com/$Name") }) {
-                        Text("BrowseCode")
-                    }
+                    FilledTonalButton({ OnBrowse() }) { Text(Word.Browse.Say) }
                 }
             }
-            items(Source.Commits) {
-                Commit -> ItemCard(Commit) {
-                    OnWeb(Commit.Target)
-                }
-            }
+            items(Source.Commits) { Commit -> ItemCard(Commit) { OnWeb(Commit.Target) } }
             item { Text(Source.Readme, style = MaterialTheme.typography.bodySmall) }
         }
     }
