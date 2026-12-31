@@ -12,15 +12,13 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun AboutScreen(OnWeb: (String) -> Unit) {
-    Column(
-        Modifier.fillMaxWidth().padding(vertical = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
+    Column(Modifier.fillMaxWidth().padding(vertical = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically), horizontalAlignment = Alignment.CenterHorizontally) {
         Image(painterResource(R.drawable.logo), "Logo", Modifier.size(96.dp))
         Text("GitPulse", style = MaterialTheme.typography.headlineLarge)
         Text("Version 3.0")
         Text("Teuku Maulana")
-        FilledTonalButton({ OnWeb("https://xtm26.vercel.app") }) { Text("Portfolio") }
+        FilledTonalButton({ OnWeb("https://xtm26.vercel.app") }) {
+            Text("Portfolio")
+        }
     }
 }

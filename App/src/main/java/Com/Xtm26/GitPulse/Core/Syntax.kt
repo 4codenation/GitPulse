@@ -24,8 +24,5 @@ object Syntax {
         }
     }
 
-    fun Language(File: String) = mapOf(
-        "kt" to "Kotlin", "kts" to "Kotlin", "java" to "Java", "js" to "JavaScript", "ts" to "TypeScript", "py" to "Python",
-        "go" to "Go", "rs" to "Rust", "c" to "C", "cpp" to "C++", "sh" to "Shell", "html" to "HTML", "css" to "CSS", "svelte" to "Svelte"
-    )[File.substringAfterLast('.')].orEmpty()
+    fun Language(File: String) = mapOf("kt" to "Kotlin", "kts" to "Kotlin", "java" to "Java", "js" to "JavaScript", "ts" to "TypeScript", "py" to "Python", "go" to "Go", "rs" to "Rust", "c" to "C", "cpp" to "C++", "sh" to "Shell", "html" to "HTML", "css" to "CSS", "svelte" to "Svelte")[File.substringAfterLast('.')].orEmpty()
 }

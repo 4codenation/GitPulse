@@ -36,10 +36,7 @@ object GitHubClient {
     suspend fun FetchProfile(User: String, Token: String): Profile {
         val Source = JSONObject(Request("users/${Check(User)}", Token))
         val Stats = listOf("Followers" to "followers", "Following" to "following", "Repos" to "public_repos")
-        return Profile(
-            Source.Text("name"), Source.getString("login"), Source.Text("bio"), Source.getString("avatar_url"),
-            Stats.map { (Label, Key) -> Label to Source.getInt(Key) }
-        )
+        return Profile(Source.Text("name"), Source.getString("login"), Source.Text("bio"), Source.getString("avatar_url"), Stats.map { (Label, Key) -> Label to Source.getInt(Key) })
     }
 
     suspend fun FetchRepo(Name: String, Token: String): Repo {
@@ -54,19 +51,20 @@ object GitHubClient {
             }
         }.getOrDefault(emptyList())
         val Stats = listOf("Stars" to "stargazers_count", "Forks" to "forks_count", "Issues" to "open_issues_count")
-        return Repo(
-            Source.getString("name"), Source.Text("description"),
-            Stats.map { (Label, Key) -> Label to Source.getInt(Key) }, Readme, Commits
-        )
+        return Repo(Source.getString("name"), Source.Text("description"), Stats.map { (Label, Key) -> Label to Source.getInt(Key) }, Readme, Commits)
     }
 
     private fun Check(Path: String): String {
-        require(ValidPath.matches(Path) && ".." !in Path) { "InvalidName" }
+        require(ValidPath.matches(Path) && ".." !in Path) {
+            "InvalidName"
+        }
         return Path
     }
 
     suspend fun FetchInbox(Token: String): List<Item> {
-        require(Token.isNotBlank()) { Word.NeedLogin.Say }
+        require(Token.isNotBlank()) {
+            Word.NeedLogin.Say
+        }
         return JSONArray(Request("notifications?all=true&per_page=50", Token)).Objects().map { Note ->
             val Name = Note.getJSONObject("repository").getString("full_name")
             Item(Note.getJSONObject("subject").getString("title"), "$Name · ${Note.getString("reason")}", Note.getString("updated_at"), Name)
@@ -74,7 +72,9 @@ object GitHubClient {
     }
 
     suspend fun FetchInsight(User: String, Token: String): Insight {
-        require(Token.isNotBlank()) { Word.NeedLogin.Say }
+        require(Token.isNotBlank()) {
+            Word.NeedLogin.Say
+        }
         val Query = "query(\$Login:String!){user(login:\$Login){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{contributionCount}}}commitContributionsByRepository(maxRepositories:100){contributions{totalCount}repository{primaryLanguage{name}}}}repositories(first:100,ownerAffiliations:OWNER,isFork:false){nodes{primaryLanguage{name}}}}}"
         val Body = JSONObject().put("query", Query).put("variables", JSONObject().put("Login", Check(User)))
         val Owner = JSONObject(Request("graphql", Token, Method = "POST", Body = Body.toString())).getJSONObject("data").getJSONObject("user")
@@ -100,9 +100,13 @@ object GitHubClient {
             return Node(Entries.sortedBy { Entry -> Entry.Detail }, "", "")
         }
         val Source = JSONObject(Raw)
-        require(Source.getString("encoding") == "base64") { Word.Unreadable.Say }
+        require(Source.getString("encoding") == "base64") {
+            Word.Unreadable.Say
+        }
         val Content = String(Base64.decode(Source.getString("content"), Base64.DEFAULT))
-        require('\u0000' !in Content && '\uFFFD' !in Content) { Word.Unreadable.Say }
+        require('\u0000' !in Content && '\uFFFD' !in Content) {
+            Word.Unreadable.Say
+        }
         return Node(emptyList(), Content, Source.getString("sha"))
     }
 
@@ -133,8 +137,12 @@ object GitHubClient {
     suspend fun FetchViewer(Token: String) = JSONObject(Request("user", Token)).getString("login")
 
     private fun Contents(Name: String, Path: String): String {
-        require(".." !in Path.split('/')) { Word.Failed.Say }
-        val Safe = Path.split('/').joinToString("/") { Part -> URLEncoder.encode(Part, "UTF-8").replace("+", "%20") }
+        require(".." !in Path.split('/')) {
+            Word.Failed.Say
+        }
+        val Safe = Path.split('/').joinToString("/") {
+            Part -> URLEncoder.encode(Part, "UTF-8").replace("+", "%20")
+        }
         return "repos/${Check(Name)}/contents/$Safe"
     }
 
@@ -145,13 +153,7 @@ object GitHubClient {
 
     private fun JSONObject.Language() = optJSONObject("primaryLanguage")?.getString("name").orEmpty()
 
-    private suspend fun Request(
-        Path: String,
-        Token: String,
-        Accept: String = "application/vnd.github+json",
-        Method: String = "GET",
-        Body: String? = null
-    ) = withContext(Dispatchers.IO) {
+    private suspend fun Request(Path: String, Token: String, Accept: String = "application/vnd.github+json", Method: String = "GET", Body: String? = null) = withContext(Dispatchers.IO) {
         val Target = if (Path.startsWith("https://")) Path else "https://api.github.com/$Path"
         val Connection = URL(Target).openConnection() as HttpURLConnection
         try {
@@ -175,7 +177,9 @@ object GitHubClient {
         }
     }
 
-    private fun JSONArray.Objects() = List(length()) { Index -> getJSONObject(Index) }
+    private fun JSONArray.Objects() = List(length()) {
+        Index -> getJSONObject(Index)
+    }
 
     private fun JSONObject.Text(Key: String) = if (isNull(Key)) "" else getString(Key)
 }

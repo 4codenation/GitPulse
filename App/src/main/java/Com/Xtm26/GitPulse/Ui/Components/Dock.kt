@@ -45,12 +45,7 @@ fun Dock(Selected: Page, Style: Modifier, OnSelect: (Page) -> Unit) {
                 val Active = Entry == Selected
                 val Width by animateDpAsState(if (Active) 56.dp else 42.dp, spring(0.4f, Spring.StiffnessLow), label = "Magnify")
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Box(
-                        Modifier.padding(horizontal = 3.dp).size(Width).clip(RoundedCornerShape(16.dp))
-                            .background(if (Active) Colors.primary else Colors.surfaceVariant)
-                            .clickable { OnSelect(Entry) },
-                        contentAlignment = Alignment.Center
-                    ) {
+                    Box(Modifier.padding(horizontal = 3.dp).size(Width).clip(RoundedCornerShape(16.dp)).background(if (Active) Colors.primary else Colors.surfaceVariant).clickable { OnSelect(Entry) }, contentAlignment = Alignment.Center) {
                         Icon(Entry.Symbol, Entry.name, Modifier.size(Width / 2), if (Active) Colors.onPrimary else Colors.onSurfaceVariant)
                     }
                     Box(Modifier.padding(top = 4.dp).size(4.dp).clip(CircleShape).background(if (Active) Colors.primary else Color.Transparent))

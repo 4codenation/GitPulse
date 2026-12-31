@@ -1,39 +1,39 @@
 name: BuildApk
 on:
-  push:
-    branches: [main]
-    paths-ignore: ['build/**']
-  workflow_dispatch:
+    push:
+        branches: [main]
+        paths-ignore: ['build/**']
+    workflow_dispatch:
 permissions:
-  contents: write
+    contents: write
 concurrency:
-  group: BuildApk-${{ github.ref }}
-  cancel-in-progress: true
+    group: BuildApk-${{ github.ref }}
+    cancel-in-progress: true
 jobs:
-  Build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: 17
-      - uses: gradle/actions/setup-gradle@v5
-        with:
-          gradle-version: 8.11.1
-      - run: gradle :App:assembleRelease
-      - uses: actions/upload-artifact@v6
-        with:
-          name: GitPulseApk
-          path: App/build/outputs/apk/release/*.apk
-      - name: CommitApk
-        run: |
-          mkdir -p build
-          cp App/build/outputs/apk/release/*.apk build/GitPulse.apk
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f build/GitPulse.apk
-          git diff --cached --quiet && exit 0
-          git commit -m "BuildApk"
-          git pull --rebase -X theirs
-          git push
+    Build:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v5
+            - uses: actions/setup-java@v5
+              with:
+                  distribution: temurin
+                  java-version: 17
+            - uses: gradle/actions/setup-gradle@v5
+              with:
+                  gradle-version: 8.11.1
+            - run: gradle :App:assembleRelease
+            - uses: actions/upload-artifact@v6
+              with:
+                  name: GitPulseApk
+                  path: App/build/outputs/apk/release/*.apk
+            - name: CommitApk
+              run: |
+                mkdir -p build
+                cp App/build/outputs/apk/release/*.apk build/GitPulse.apk
+                git config user.name "github-actions[bot]"
+                git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                git add -f build/GitPulse.apk
+                git diff --cached --quiet && exit 0
+                git commit -m "BuildApk"
+                git pull --rebase -X theirs
+                git push

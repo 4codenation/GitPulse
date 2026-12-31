@@ -49,12 +49,18 @@ fun SettingsScreen(Prefs: Store, OnWeb: (String) -> Unit) {
                     }
                 },
                 enabled = !Busy && Prefs.Client.Value.isNotBlank()
-            ) { Text(Word.SignIn.Say) }
+            ) {
+                Text(Word.SignIn.Say)
+            }
             Text(Status, style = MaterialTheme.typography.titleMedium)
-            if (Link.isNotEmpty()) FilledTonalButton({ Open() }) { Text(Word.OpenGitHub.Say) }
+            if (Link.isNotEmpty()) FilledTonalButton({ Open() }) {
+                Text(Word.OpenGitHub.Say)
+            }
         } else {
             Text("@${Prefs.User.Value}", style = MaterialTheme.typography.titleLarge)
-            FilledTonalButton({ Prefs.Token.Value = "" }) { Text(Word.SignOut.Say) }
+            FilledTonalButton({ Prefs.Token.Value = "" }) {
+                Text(Word.SignOut.Say)
+            }
         }
         Text("Theme", style = MaterialTheme.typography.titleLarge)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

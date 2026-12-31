@@ -15,7 +15,8 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun DetailScreen(Name: String, Token: String, Reload: Int, OnBrowse: () -> Unit, OnWeb: (String) -> Unit) {
-    Loader(listOf(Name, Reload), { GitHubClient.FetchRepo(Name, Token) }) { Source ->
+    Loader(listOf(Name, Reload), { GitHubClient.FetchRepo(Name, Token) }) {
+        Source ->
         LazyColumn(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -24,10 +25,16 @@ fun DetailScreen(Name: String, Token: String, Reload: Int, OnBrowse: () -> Unit,
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
                         Source.Stats.forEach { (Label, Value) -> Stat(Label, Value) }
                     }
-                    FilledTonalButton({ OnBrowse() }) { Text(Word.Browse.Say) }
+                    FilledTonalButton({ OnBrowse() }) {
+                        Text(Word.Browse.Say)
+                    }
                 }
             }
-            items(Source.Commits) { Commit -> ItemCard(Commit) { OnWeb(Commit.Target) } }
+            items(Source.Commits) {
+                Commit -> ItemCard(Commit) {
+                    OnWeb(Commit.Target)
+                }
+            }
             item { Text(Source.Readme, style = MaterialTheme.typography.bodySmall) }
         }
     }

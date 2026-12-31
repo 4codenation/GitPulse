@@ -25,7 +25,8 @@ import androidx.compose.ui.unit.dp
 fun StatsScreen(Prefs: Store, Reload: Int) {
     val User = Prefs.User.Value
     val Token = Prefs.Token.Value
-    Loader(listOf(User, Token, Reload), { GitHubClient.FetchInsight(User, Token) }) { Report ->
+    Loader(listOf(User, Token, Reload), { GitHubClient.FetchInsight(User, Token) }) {
+        Report ->
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text("${Report.Total} ${Word.Contributions.Say}", style = MaterialTheme.typography.titleLarge)
             Chart(Report.Weeks)
@@ -38,7 +39,9 @@ fun StatsScreen(Prefs: Store, Reload: Int) {
 @Composable
 private fun Chart(Weeks: List<Int>) {
     var Ready by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) { Ready = true }
+    LaunchedEffect(Unit) {
+        Ready = true
+    }
     val Grow by animateFloatAsState(if (Ready) 1f else 0f, tween(900), label = "Grow")
     val Shade = MaterialTheme.colorScheme.primary
     Canvas(Modifier.fillMaxWidth().height(140.dp)) {

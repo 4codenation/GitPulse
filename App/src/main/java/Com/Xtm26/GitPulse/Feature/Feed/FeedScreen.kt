@@ -17,5 +17,7 @@ fun FeedScreen(Prefs: Store, Selected: Page, Reload: Int, OnOpen: (String) -> Un
             Page.Inbox -> GitHubClient.FetchInbox(Token)
             else -> GitHubClient.FetchEvents(User, Token)
         }
-    }) { Entries -> ItemList(Entries, OnOpen) }
+    }) {
+        Entries -> ItemList(Entries, OnOpen)
+    }
 }

@@ -40,7 +40,9 @@ fun AppRoot() {
     var Detail by rememberSaveable { mutableStateOf("") }
     var Path by rememberSaveable { mutableStateOf<String?>(null) }
     var Web by rememberSaveable { mutableStateOf("") }
-    var Input by rememberSaveable(Prefs.User.Value) { mutableStateOf(Prefs.User.Value) }
+    var Input by rememberSaveable(Prefs.User.Value) {
+        mutableStateOf(Prefs.User.Value)
+    }
     var Reload by remember { mutableIntStateOf(0) }
     val Nested = Detail.isNotEmpty() || Web.isNotEmpty()
 
@@ -53,7 +55,9 @@ fun AppRoot() {
             else -> Path = Current.substringBeforeLast('/', "")
         }
     }
-    BackHandler(Nested) { Back() }
+    BackHandler(Nested) {
+        Back()
+    }
 
     val View = LocalView.current
     SideEffect {
@@ -69,11 +73,16 @@ fun AppRoot() {
             Box(Modifier.safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
                 Column(Modifier.widthIn(max = 720.dp).fillMaxSize().padding(horizontal = 16.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        if (Nested) IconButton({ Back() }) { Icon(Icons.Outlined.ArrowBack, "Back") }
+                        if (Nested) IconButton({ Back() }) {
+                            Icon(Icons.Outlined.ArrowBack, "Back")
+                        }
                         Text(Selected.name, Modifier.weight(1f).padding(vertical = 12.dp), style = MaterialTheme.typography.headlineLarge)
-                        IconButton({ Reload++ }) { Icon(Icons.Outlined.Refresh, "Refresh") }
+                        IconButton({ Reload++ }) {
+                            Icon(Icons.Outlined.Refresh, "Refresh")
+                        }
                         IconButton({ Prefs.Theme.Value = if (Dark) "Light" else "Dark" }) {
-                            AnimatedContent(Dark, transitionSpec = { (scaleIn() + fadeIn()) togetherWith (scaleOut() + fadeOut()) }, label = "Mode") { Night ->
+                            AnimatedContent(Dark, transitionSpec = { (scaleIn() + fadeIn()) togetherWith (scaleOut() + fadeOut()) }, label = "Mode") {
+                                Night ->
                                 Icon(if (Night) Icons.Outlined.LightMode else Icons.Outlined.DarkMode, "Theme")
                             }
                         }
@@ -82,20 +91,30 @@ fun AppRoot() {
                         Route(Selected, Detail, Path, Web),
                         Modifier.weight(1f).fillMaxWidth(),
                         transitionSpec = {
-                            (fadeIn(tween(400)) + scaleIn(spring(0.6f), 0.92f) + slideInVertically(spring(0.7f)) { Height -> Height / 10 }) togetherWith
-                                (fadeOut(tween(150)) + scaleOut(targetScale = 1.04f))
+                            (fadeIn(tween(400)) + scaleIn(spring(0.6f), 0.92f) + slideInVertically(spring(0.7f)) {
+                                Height -> Height / 10
+                            }) togetherWith
+                            (fadeOut(tween(150)) + scaleOut(targetScale = 1.04f))
                         },
                         label = "Page"
-                    ) { Target ->
+                    ) {
+                        Target ->
                         val Folder = Target.Path
                         when {
                             Target.Url.isNotEmpty() -> WebScreen(Target.Url)
-                            Folder != null -> CodeScreen(Target.Name, Folder, Prefs.Token.Value, Reload) { Next -> Path = Next }
-                            Target.Name.isNotEmpty() -> DetailScreen(Target.Name, Prefs.Token.Value, Reload, { Path = "" }) { Next -> Web = Next }
+                            Folder != null -> CodeScreen(Target.Name, Folder, Prefs.Token.Value, Reload) {
+                                Next -> Path = Next
+                            }
+                            Target.Name.isNotEmpty() -> DetailScreen(Target.Name, Prefs.Token.Value, Reload, { Path = "" }) {
+                                Next -> Web = Next
+                            }
                             Target.Tab == Page.Profile -> ProfileScreen(Prefs, Reload)
                             Target.Tab == Page.Stats -> StatsScreen(Prefs, Reload)
-                            Target.Tab == Page.Settings -> SettingsScreen(Prefs) { Next -> Web = Next }
-                            else -> FeedScreen(Prefs, Target.Tab, Reload) { Next -> Detail = Next }
+                            Target.Tab == Page.Settings -> SettingsScreen(Prefs) {
+                                Next -> Web = Next
+                            } else -> FeedScreen(Prefs, Target.Tab, Reload) {
+                                Next -> Detail = Next
+                            }
                         }
                     }
                     if (!Nested && Selected != Page.Inbox && Selected != Page.Settings) Composer(Input, { Value -> Input = Value }) {
@@ -104,7 +123,8 @@ fun AppRoot() {
                     }
                     if (Web.isEmpty()) Spacer(Modifier.height(104.dp))
                 }
-                if (Web.isEmpty()) Dock(Selected, Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp)) { Next ->
+                if (Web.isEmpty()) Dock(Selected, Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp)) {
+                    Next ->
                     Selected = Next
                     Detail = ""
                     Path = null

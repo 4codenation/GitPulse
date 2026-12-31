@@ -29,7 +29,8 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun CodeScreen(Name: String, Path: String, Token: String, Reload: Int, OnOpen: (String) -> Unit) {
-    Loader(listOf(Name, Path, Reload), { GitHubClient.FetchNode(Name, Path, Token) }) { Source ->
+    Loader(listOf(Name, Path, Reload), { GitHubClient.FetchNode(Name, Path, Token) }) {
+        Source ->
         if (Source.Sha.isEmpty()) ItemList(Source.Entries, OnOpen) else Editor(Name, Path, Token, Source)
     }
 }
@@ -39,9 +40,15 @@ private fun Editor(Name: String, Path: String, Token: String, Source: Node) {
     val Colors = MaterialTheme.colorScheme
     val Dark = Colors.background.luminance() < 0.5f
     val Scope = rememberCoroutineScope()
-    var Code by remember(Source) { mutableStateOf(Source.Content) }
-    var Saved by remember(Source) { mutableStateOf(Source.Content) }
-    var Sha by remember(Source) { mutableStateOf(Source.Sha) }
+    var Code by remember(Source) {
+        mutableStateOf(Source.Content)
+    }
+    var Saved by remember(Source) {
+        mutableStateOf(Source.Content)
+    }
+    var Sha by remember(Source) {
+        mutableStateOf(Source.Sha)
+    }
     var Message by remember { mutableStateOf("") }
     var Status by remember { mutableStateOf("") }
     var Busy by remember { mutableStateOf(false) }
@@ -66,18 +73,14 @@ private fun Editor(Name: String, Path: String, Token: String, Source: Node) {
                     }
                 },
                 enabled = !Busy && Code != Saved && Message.isNotBlank()
-            ) { Icon(Icons.Outlined.ArrowUpward, Word.Commit.Say) }
+            ) {
+                Icon(Icons.Outlined.ArrowUpward, Word.Commit.Say)
+            }
         }
         if (Status.isNotEmpty()) Text(Status, color = Colors.primary)
         Surface(Modifier.fillMaxSize(), RoundedCornerShape(18.dp), Colors.surface) {
             Box(Modifier.verticalScroll(rememberScrollState()).horizontalScroll(rememberScrollState()).padding(12.dp)) {
-                BasicTextField(
-                    value = Code,
-                    onValueChange = { Next -> Code = Next },
-                    textStyle = MaterialTheme.typography.bodySmall.copy(color = Colors.onSurface),
-                    cursorBrush = SolidColor(Colors.primary),
-                    visualTransformation = VisualTransformation { Raw -> TransformedText(Syntax.Paint(Raw.text, Path, Dark), OffsetMapping.Identity) }
-                )
+                BasicTextField(value = Code, onValueChange = { Next -> Code = Next }, textStyle = MaterialTheme.typography.bodySmall.copy(color = Colors.onSurface), cursorBrush = SolidColor(Colors.primary), visualTransformation = VisualTransformation { Raw -> TransformedText(Syntax.Paint(Raw.text, Path, Dark), OffsetMapping.Identity) })
             }
         }
     }

@@ -6,16 +6,18 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 
-enum class ThemeMode { System, Light, Dark }
+enum class ThemeMode {
+    System, Light, Dark
+}
 
 class Preference(private val Source: SharedPreferences, private val Key: String, Default: String) {
     private var State by mutableStateOf(Source.getString(Key, Default) ?: Default)
     var Value: String
-        get() = State
-        set(Next) {
-            State = Next
-            Source.edit().putString(Key, Next).apply()
-        }
+    get() = State
+    set(Next) {
+        State = Next
+        Source.edit().putString(Key, Next).apply()
+    }
 }
 
 class Store(Context: Context) {
